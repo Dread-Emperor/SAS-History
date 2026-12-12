@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_banking_probability_genmod",
+  "source_file": "Banking_Probability_Genmod_Jack.sas",
+  "source_blob_sha": "04e7e039c9e1e56c10b3f2fce33dd14bc3936e6d",
+  "source_commit": "802ea39e90d38aa06f42dacc0aed8d24f424ad94",
+  "notes": "Banking_Probability_SourceCode_Jack.sas feature engineering plus the PROC GENMOD step of Banking_Probability_Genmod_Jack.sas, with dilan.jacktest pointed at a 100-row generated stand-in table."
+}

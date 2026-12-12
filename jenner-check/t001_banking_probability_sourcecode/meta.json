@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_banking_probability_sourcecode",
+  "source_file": "Banking_Probability_SourceCode_Jack.sas",
+  "source_blob_sha": "605000184ec949372f0c7705ed957e549453a4c4",
+  "source_commit": "802ea39e90d38aa06f42dacc0aed8d24f424ad94",
+  "notes": "Banking_Probability_SourceCode_Jack.sas inlined verbatim into a data step; the network-share input table replaced by a 60-row generated stand-in with the same column names."
+}

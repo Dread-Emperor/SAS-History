@@ -1,0 +1,32 @@
+                                                   The Jenner System             17:13 Saturday, December 12, 2026     1
+
+                          phone_                                                 post_
+               gender_    count_                                                 code_
+        Obs       2         2       debtor_age_1      last_pt4     gdp_2        rating_8    portfolio_1
+
+          1      M&?        1       z2: 25-54Yrs      z0-24        z<110 & ?    z1-10       Consumer Account
+          2      F          2       z2: 25-54Yrs      z0-24        z<110 & ?    z1-10       Consumer Account
+          3      M&?        3       5: 55+ Yrs        z0-24        z<110 & ?    z1-10       Consumer Account
+          4      F           4      1: 18 - 24 Yrs    z0-24        >110         z1-10       Consumer Account
+          5      M&?        z0      z2: 25-54Yrs      24-36        >110         z1-10       zCorporate/Major Acc
+          6      F          1       z2: 25-54Yrs      NoPayment          116    z1-10       Consumer Account
+          7      M&?        z0      5: 55+ Yrs        24-36        z<110 & ?    z1-10       Consumer Account
+          8      F          3       1: 18 - 24 Yrs    36-48        z<110 & ?    z1-10       Consumer Account
+          9      M&?         4      z2: 25-54Yrs      36-48        z<110 & ?    z1-10       Consumer Account
+         10      F          z0      z2: 25-54Yrs      48-60        z<110 & ?    Overseas    zCorporate/Major Acc
+
+                                                                                   lp_
+                                                                                 amount_
+        Obs    port_desc_1                 product_1         prod_desc_1            2       payments
+
+          1    zWest/Dom/MS/HD/GE          Personal Loan     zRetail/Personal    z50-100        0
+          2    zWest/Dom/MS/HD/GE          Personal Loan     zRetail/Personal    100-400        0
+          3    ConsumerFinance/RetailFS    zCredit Card/B    zRetail/Personal    100-400        1
+          4    Ford Credit                 Personal Loan     HL/GEMV             100-400        0
+          5    ANZ                         Personal Loan     zRetail/Personal    100-400        0
+          6    zWest/Dom/MS/HD/GE          zCredit Card/B    zRetail/Personal    100-400        1
+          7    zWest/Dom/MS/HD/GE          Personal Loan     zRetail/Personal    100-400        0
+          8    ConsumerFinance/RetailFS    Personal Loan     HL/GEMV             z50-100        0
+          9    Ford Credit                 zCredit Card/B    zRetail/Personal    400+           1
+         10    ANZ                         Personal Loan     zRetail/Personal    400+           0
+
