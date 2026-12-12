@@ -1,0 +1,434 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Small deterministic stand-in for jeff.historical_accounts_banking_5_nz (the original lives on a network share). */
+5          data work.historical_accounts;
+6          	length gender $1 debtor_age_at_load_band $14 debt_age_at_load_band $14 portfolio $20 port_desc $30
+7          	       product $14 prod_desc $16 referral_type $80 inventory__forward_flow $12;
+8          	do i = 1 to 60;
+9          		loaded_amount = 150 + mod(i*397, 9000);
+10         		age_since_loaded = mod(i*7, 11);
+11         		if mod(i,9)=0 then gender = ''; else if mod(i,2)=0 then gender = 'F'; else gender = 'M';
+12         		if mod(i,7)=0 then phone_count = .; else phone_count = mod(i,5);
+13         		loaded_month = mdy(1 + mod(i,12), 15, 2019);
+14         		select (mod(i,4));
+15         			when (0) debtor_age_at_load_band = '1: 18 - 24 Yrs';
+16         			when (1) debtor_age_at_load_band = '2: 25 - 34 Yrs';
+17         			when (2) debtor_age_at_load_band = '3: 35 - 44 Yrs';
+18         			otherwise debtor_age_at_load_band = '5: 55+ Yrs';
+19         		end;
+20         		if mod(i,6)=0 then last_payment_to_loaded = .; else last_payment_to_loaded = mod(i*5, 80);
+21         		gdp_index = 98 + mod(i*3, 20);
+22         		unemployment_rate = 5.4 + mod(i,9)*0.2;
+23         		if mod(i,3)=0 then debt_age_at_load_band = '5: >24 Mths'; else debt_age_at_load_band = '1: 0-6 Mths';
+24         		if mod(i,5)=0 then portfolio = 'Corporate Account'; else portfolio = 'Consumer Account';
+25         		select (mod(i,5));
+26         			when (0) port_desc = 'ANZ National Bank';
+27         			when (1) port_desc = 'Westpac';
+28         			when (2) port_desc = 'GE';
+29         			when (3) port_desc = 'Consumer Finance';
+30         			otherwise port_desc = 'Ford Credit';
+31         		end;
+32         		if mod(i,3)=0 then product = 'Credit Card'; else product = 'Personal Loan';
+33         		if mod(i,4)=0 then prod_desc = 'Gems Visa'; else if mod(i,4)=1 then prod_desc = 'Car Loan'; else prod_desc = 'Other';
+34         		if mod(i,8)=0 then last_payment_amount = .; else last_payment_amount = mod(i*53, 1800);
+35         		if mod(i,10)=0 then post_code_rating_1 = .; else post_code_rating_1 = 1 + mod(i,10);
+36         		if mod(i,10)=0 then residential_post_code = 9999; else residential_post_code = 1000 + i;
+37         		if mod(i,3)=0 then referral_type = '0'; else if mod(i,3)=1 then referral_type = '1 (Baycorp was the first referral agency)'; else referral_type = '';
+38         		if mod(i,4)=0 then inventory__forward_flow = 'Forward Flow'; else if mod(i,4)=1 then inventory__forward_flow = 'Inventory'; else inventory__forward_flow = '';
+39         		opened_date = mdy(1, 1, 2012 + mod(i,6));
+40         		loaded_date = mdy(6, 30, 2019);
+41         		interest_rate = mod(i*4, 40);
+42         		if mod(i,3)=0 then payments_total = loaded_amount*0.1; else payments_total = .;
+43         		output;
+44         	end;
+45         	drop i;
+46         run;
+
+NOTE: The data set WORK.HISTORICAL_ACCOUNTS has 60 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         data work.Genmod_Output;
+49         	set work.historical_accounts;
+50         /********************************************************************************************/
+51         *0*    loaded_amount - Categorical/Numerical;
+52         /********************************************************************************************/
+53         loaded_amount_1 = loaded_amount;
+54         loaded_amount_1 = max(0,min(10000,round(loaded_amount/250)*250));
+55         /*else loaded_amount_1 = max(0,min(10000,ceil(loaded_amount/1000)*1000));*/
+56         /*if loaded_amount_1 = 500 then loaded_amount_1 = 99999;*/
+57         loaded_amount_2 = loaded_amount_1/10000;
+58
+59         loaded_amount_3 = loaded_amount;
+60         if loaded_amount_3 > 30000 then loaded_amount_3 = 30000;
+61
+62         loaded_n_0 = loaded_amount_3/10000;
+63         loaded_n_025 = max(0,loaded_amount_3-250)/10000;
+64         loaded_n_05 = max(0,loaded_amount_3-500)/10000;
+65         loaded_n_075 = max(0,loaded_amount_3-750)/10000;
+66         loaded_n_1 = max(0,loaded_amount_3-1000)/10000;
+67         loaded_n_2 = max(0,loaded_amount_3-2000)/10000;
+68         loaded_n_3 = max(0,loaded_amount_3-3000)/10000;
+69         loaded_n_4 = max(0,loaded_amount_3-4000)/10000;
+70         loaded_n_5 = max(0,loaded_amount_3-5000)/10000;
+71         loaded_n_6 = max(0,loaded_amount_3-6000)/10000;
+72         loaded_n_7 = max(0,loaded_amount_3-7000)/10000;
+73         loaded_n_8 = max(0,loaded_amount_3-8000)/10000;
+74         loaded_n_9 = max(0,loaded_amount_3-9000)/10000;
+75         loaded_n_10 = max(0,loaded_amount_3-10000)/10000;
+76         loaded_n_11 = max(0,loaded_amount_3-11000)/10000;
+77         loaded_n_12 = max(0,loaded_amount_3-12000)/10000;
+78         loaded_n_13 = max(0,loaded_amount_3-13000)/10000;
+79         loaded_n_14 = max(0,loaded_amount_3-14000)/10000;
+80         loaded_n_15 = max(0,loaded_amount_3-15000)/10000;
+81
+82         /********************************************************************************************/
+83         *0*    age_since_loaded - Categorical/Numerical;
+84         /********************************************************************************************/
+85         age_since_loaded_1 = age_since_loaded;
+86         if age_since_loaded_1 >= 8 then age_since_loaded_1 = 8;
+87         /*if age_since_loaded_1 = 2 then age_since_loaded_1 = 99999;*/
+88
+89         age_n_0 = max(0,age_since_loaded_1-0);
+90         age_n_1 = max(0,age_since_loaded_1-1);
+91         age_n_2 = max(0,age_since_loaded_1-2);
+92         age_n_3 = max(0,age_since_loaded_1-3);
+93         age_n_4 = max(0,age_since_loaded_1-4);
+94         age_n_5 = max(0,age_since_loaded_1-5);
+95         age_n_6 = max(0,age_since_loaded_1-6);
+96         age_n_7 = max(0,age_since_loaded_1-7);
+97         age_n_8 = max(0,age_since_loaded_1-8);
+98
+99         /********************************************************************************************/
+100        *0*    gender - Categorical;
+101        /********************************************************************************************/
+102
+103        gender_1 = gender;
+104        if missing(gender_1) then gender_1 = '?';
+105        if gender_1 in ('?', 'M') then gender_1 = 'M';
+106
+107        length gender_2 $3;
+108        if gender_1 = 'M' then gender_2 = 'M&?';
+109        else if gender_1 = 'F' then gender_2 = 'F';
+110
+111        /********************************************************************************************/
+112        *0*    phone_count - Categorical;
+113        /********************************************************************************************/
+114        phone_count_1 = phone_count;
+115        if missing(phone_count_1) or phone_count_1 = 0 then phone_count_1 = 99999;
+116
+117        length phone_count_2 $2;
+118        if phone_count_1 = 99999 then phone_count_2 = 'z0';
+119        else if phone_count_1 = 1 then phone_count_2 = '1';
+120        else if phone_count_1 = 2 then phone_count_2 = '2';
+121        else if phone_count_1 = 3 then phone_count_2 = '3';
+122        else phone_count_2 = phone_count_1;
+123
+124        /********************************************************************************************/
+125        *0*    payment count - Categorical;
+126        /********************************************************************************************/
+127
+128        *payment_count_1 = payment_count;
+129        *if missing(payment_count_1) then payment_count_1 = 0;
+130        *else if 1<=payment_count_1<=3 then payment_count_1 = 3;
+131        *else if 4<=payment_count_1<=100 then payment_count_1 = 100;
+132        *else if 10<payment_count_1<=20 then payment_count_1 = max(0,min(30,ceil(payment_count_1/5)*5));
+133        *else if 20<payment_count_1<=50 then payment_count_1 = 50;
+134        *else if /*50*/ 100<payment_count_1<=150 then payment_count_1 = max(0,min(200,ceil(payment_count_1/50)*50));
+135        *else if 100<payment_count_1 then payment_count_1 = 400;
+136        *if payment_count_1 = 0 then payment_count_1 = 99999;
+137
+138        /********************************************************************************************/
+139        *0*    loaded_month - Categorical;
+140        /********************************************************************************************/
+141        loaded_month_1 = month(loaded_month);
+142        if loaded_month_1 in (1, 7, 8, 6, 4, 5) then loaded_month_1 = 99999;
+143        if loaded_month_1 in (9, 11, 12) then loaded_month_1 = 12;
+144        if loaded_month_1 in (2, 3, 10) then loaded_month_1 = 2;
+145
+146        length loaded_month_2 $24;
+147        if loaded_month_1 = 99999 then loaded_month_2 = 'zJan,Apr,May,Jun,Jul,Aug';
+148        else if loaded_month_1 = 12 then loaded_month_2 = 'Sep,Nov,Dec';
+149        else if loaded_month_1 = 2 then loaded_month_2 = 'Feb,Mar,Oct';
+150        else loaded_month_2 = loaded_month_1;
+151
+152        /********************************************************************************************/
+153        *0*    debtor_age_at_load_band - Categorical;
+154        /********************************************************************************************/
+155        debtor_age_1 = debtor_age_at_load_band;
+156        if debtor_age_1 in ('2: 25 - 34 Yrs','3: 35 - 44 Yrs','4: 45 - 54 Yrs') then debtor_age_1 = 'z2: 25-54Yrs';
+157
+158        /********************************************************************************************/
+159        *0*    last_payment_to_loaded - Categorical;
+160        /********************************************************************************************/
+161        last_ptl = last_payment_to_loaded;
+162        if missing(last_ptl) then last_ptl = -99999;
+163        if last_ptl > -90000 then last_ptl = max(0,min(72,ceil(last_ptl/12)*12));
+164        if last_ptl = 12 then last_ptl = 99999;
+165
+166        length last_pt2 $5;
+167        if last_ptl = 99999 then last_pt2 = 'z0-12';
+168        else if last_ptl = 24 then last_pt2 = '12-24';
+169        else if last_ptl = 36 then last_pt2 = '24-36';
+170        else if last_ptl = 48 then last_pt2 = '36-48';
+171        else if last_ptl = 60 then last_pt2 = '48-60';
+172        else if last_ptl = 72 then last_pt2 = '60+';
+173        else if last_ptl = -99999 then last_pt2 = 'Miss';
+174        else last_pt2 = last_ptl;
+175
+176        last_pt3 = last_payment_to_loaded;
+177        if missing(last_pt3) and port_desc in ('ANZ National Bank', 'Dominion TV Rentals', 'Ford Credit') then last_pt3 = -100;
+178        if missing(last_pt3) then last_pt3 = -99999;
+179        if last_pt3 > -5 then last_pt3 = max(0,min(72,ceil(last_pt3/12)*12));
+180        if last_pt3 in (12, 24) then last_pt3 = 99999;
+181
+182        length last_pt4 $9;
+183        if last_pt3 = 99999 then last_pt4 = 'z0-24';
+184        else if last_pt3 = 36 then last_pt4 = '24-36';
+185        else if last_pt3 = 48 then last_pt4 = '36-48';
+186        else if last_pt3 = 60 then last_pt4 = '48-60';
+187        else if last_pt3 = 72 then last_pt4 = '60+';
+188        else if last_pt3 = -99999 then last_pt4 = 'NoPayment';
+189        else if last_pt3 = -100 then last_pt4 = 'Missing';
+190
+191        /********************************************************************************************/
+192        *0*    gdp_index - Categorical;
+193        /********************************************************************************************/
+194        gdp_1 = gdp_index;
+195        if missing(gdp_1) then gdp_1 = -99999;
+196        if gdp_1 > -90000 then gdp_1 = max(99,min(150,ceil(gdp_1/2)*2));
+197
+198        if gdp_1 in (110, 112, 114) then gdp_1 = 114;
+199        if gdp_1 in (-99999, 100, 102, 104, 106, 108) then gdp_1 = 99999;
+200
+201        length gdp_2 $9;
+202        if gdp_1 = 99999 then gdp_2 = 'z<110 & ?';
+203        else if gdp_1 = 114 then gdp_2 = '>110';
+204        else gdp_2 = gdp_1;
+205
+206        /********************************************************************************************/
+207        *0*    unemployment_rate - Categorical;
+208        /********************************************************************************************/
+209        unemploy_1 = unemployment_rate;
+210        if unemploy_1 in (6.6, 6.7, 6.8, 7, 7.1) then unemploy_1 = 99999;
+211        if unemploy_1 in (5.4, 5.6, 5.8, 5.9, 6.2, 6.3, 6.4, 6.5) then unemploy_1 = 6.5;
+212
+213        /********************************************************************************************/
+214        *0*    debt_age_at_load_band - Categorical;
+215        /********************************************************************************************/
+216        debt_age_1 = debt_age_at_load_band;
+217        if debt_age_1 = '5: >24 Mths' or debt_age_1 = '2: 7-12 Mths' then debt_age_1 = 'z5: >24 Mths';
+218
+219        /********************************************************************************************/
+220        *0*    portfolio - Categorical;
+221        /********************************************************************************************/
+222        portfolio_1 = portfolio;
+223        if portfolio_1 in ('Corporate Account', 'Major Account') then portfolio_1 = 'zCorporate/Major Account';
+224
+225        portfolio_2 = portfolio;
+226
+227        /********************************************************************************************/
+228        *0*    port_desc - Categorical;
+229        /********************************************************************************************/
+230        port_desc_1 = port_desc;
+231        if port_desc_1 in ('Dominion TV Rentals', 'Westpac', 'Moneyshop', 'Home Direct', 'GE') then port_desc_1 = 'zWest/Dom/MS/HD/GE';
+232        if port_desc_1 in ('ANZ National Bank', 'ANZ') then port_desc_1 = 'ANZ';
+233        if port_desc_1 in ('Retail Financial Services', 'Consumer Finance') then port_Desc_1 = 'ConsumerFinance/RetailFS';
+234
+235        port_desc_2 = port_desc;
+236
+237        /********************************************************************************************/
+238        *0*    product - Categorical;
+239        /********************************************************************************************/
+240        product_1 = product;
+241        if product_1 in ('Credit Card', 'Rental', 'Finance', 'Banking') then product_1 = 'zCredit Card/Banking';
+242
+243        product_2 = product;
+244
+245        /********************************************************************************************/
+246        *0*    prod_desc - Categorical;
+247        /********************************************************************************************/
+248        prod_desc_1 = prod_desc;
+249        if prod_desc_1 in ('Other', 'Unknown', 'Retail', 'Personal Loan', 'Car Loan','Creditline') then prod_desc_1 = 'zRetail/Personal/CarLoan/Other';
+250        if prod_desc_1 in ('Gems Visa', 'Home Loan') then prod_desc_1 = 'HL/GEMV';
+251
+252        prod_desc_2 = prod_desc;
+253
+254        /********************************************************************************************/
+255        *0*    last_payment_amount - Categorical;
+256        /********************************************************************************************/
+257        lp_amount_1 = last_payment_amount;
+258        /*These portfolios do not have the variable last_payment_account*/
+259        if missing(lp_amount_1) and port_desc in ('ANZ National Bank','Dominion TV Rentals','Ford Credit','Hopscotch Money') then lp_amount_1 = -99999;
+260        /*All other accounts with missing 'last_payment_amount' will be treated as '0'*/
+261        if missing(lp_amount_1) then lp_amount_1 = 0;
+262        /*The outliers will be treated as '0'*/
+263        if lp_amount_1 < -999999 then lp_amount_1 = 0;
+264        /*Some accounts had their last_payments enterred as negative values*/
+265        if lp_amount_1 > -90000 and lp_amount_1 < 0 then lp_amount_1 = -lp_amount_1;
+266
+267        if 0 <= lp_amount_1 < 100 then lp_amount_1 = max(0,min(100,ceil(last_payment_amount/25)*25));
+268        else if 100 <= lp_amount_1 < 1000 then lp_amount_1 = max(0,min(1000,ceil(last_payment_amount/100)*100));
+269        else if lp_amount_1 >= 1000 then lp_amount_1 = max(0,min(2000,ceil(last_payment_amount/500)*500));
+270
+271        if lp_amount_1 in (75, 100) then lp_amount_1 = 99999;
+272        if lp_amount_1 in (0, -99999, 25, 50) then lp_amount_1 = 50;
+273        if lp_amount_1 in (300, 400) then lp_amount_1 = 400;
+274        if lp_amount_1 in (500, 600, 700, 800, 900, 1000, 1500, 2000) then lp_amount_1 = 2000;
+275
+276        length lp_amount_2 $8;
+277        if lp_amount_1 = 50 then lp_amount_2 = '0-50 + ?';
+278        else if lp_amount_1 = 99999 then lp_amount_2 = 'z50-100';
+279        else if lp_amount_1 = 200 then lp_amount_2 = '100-400';
+280        else if lp_amount_1 = 400 then lp_amount_2 = '100-400';
+281        else if lp_amount_1 = 2000 then lp_amount_2 = '400+';
+282
+283        /********************************************************************************************/
+284        *0*    post_code_rating - Categorical;
+285        /********************************************************************************************/
+286
+287        post_code_rating_7 = post_code_rating_1;
+288        /*This is for overseas accounts*/
+289        if missing(post_code_rating_7) and residential_post_code = 9999 then post_code_rating_7 = -100;
+290        /*This is for accounts with missing post codes*/
+291        if missing(post_code_rating_7) and missing(residential_post_code) then post_code_rating_7 = -99999;
+292        /*This is for accounts that have post codes, but we couldn't match a ranking*/
+293        if missing(post_code_rating_7) and 1 < residential_post_code < 9999 then post_code_rating_7 = -99999;
+294
+295        if post_code_rating_7 > -1 then post_code_rating_7 = min(10,max(1,ceil(post_code_rating_7)));
+296        if post_code_rating_7 in (2, 3, 4, 5, 6, 7, 8, 9, 10) then post_code_rating_7 = 99999;
+297
+298        length post_code_rating_8 $10;
+299        if post_code_rating_7 = -100 then post_code_rating_8 = 'Overseas';
+300        else if post_code_rating_7 = -99999 then post_code_rating_8 = 'Missing';
+301        else if post_code_rating_7 = 1 then post_code_rating_8 = '0-1';
+302        else if post_code_rating_7 = 99999 then post_code_rating_8 = 'z1-10';
+303        else post_code_rating_8 = post_code_rating_7;
+304
+305        /********************************************************************************************/
+306        *0*    referral_type - Categorical;
+307        /********************************************************************************************/
+308        length referral_type_1 $10;
+309        if missing(referral_type) then referral_type_1 = 'Missing';
+310        if referral_type = '0' then referral_type_1= 'z0';
+311        if referral_type in ('1 (Baycorp was not the agency)','1 (Baycorp was the first referral agency for the majority of the debt)','1 (Baycorp was the first referral agency)','') then referral_type_1 = '1 & ?';
+312
+313        /********************************************************************************************/
+314        *0*    inventory__forward_flow - Categorical;
+315        /********************************************************************************************/
+316        if missing(inventory__forward_flow) then inventory__forward_flow = 'Missing';
+317        inventory_ff = inventory__forward_flow;
+318        if inventory_ff in ('Forward Flow', 'Missing') then inventory_ff = 'zForward Flow/?';
+319        /*if inventory_ff in ('Missing', 'Inventory') then inventory_ff = 'Inv & ?';*/
+320
+321        /********************************************************************************************/
+322        *0*    interactions;
+323        /********************************************************************************************/
+324        if portfolio ne 'Corporate Account' then other_port = 1;
+325        else other_port = 0;
+326
+327        /********************************************************************************************/
+328        *0*    opened_date - Numerical;
+329        /********************************************************************************************/
+330
+331        opened_date_20 = opened_date;
+332        if missing(opened_date_20) and not missing(open_date) then opened_date_20 = open_date;
+333        if missing(opened_date_20) and not missing(opening_date) then opened_date_20 = opening_date;
+334        if missing(opened_date_20) and not missing(date_opened) then opened_date_20 = date_opened;
+335        if missing(opened_date_20) and not missing(debtor_opened) then opened_date_20 = debtor_opened;
+336        if missing(opened_date_20) and not missing(date_in) then opened_date_20 = date_in;
+337        if missing(opened_date_20) and not missing(start_date) then opened_date_20 = start_date;
+338        if missing(opened_date_20) and not missing(customer_since) then opened_date_20 = customer_since;
+339        if missing(opened_date_20) and not missing(date_in) then opened_date_20 = date_in;
+340        if missing(opened_date_20) and not missing(account_open_date) then opened_date_20 = account_open_date;
+341        if missing(opened_date_20) and not missing(from_date) then opened_date_20 = from_date;
+342
+343        if missing(opened_date_20) then opened_date_20 = -99999;
+344
+345        loaded_date_20 = loaded_date;
+346        open_to_load = loaded_date_20 - opened_date_20;
+347        if opened_date_20 = -99999 then open_to_load = -99999;
+348        if open_to_load > -99998 then open_to_load = ceil(open_to_load/365)*365;
+349        if open_to_load > -99998 then open_to_load = open_to_load/365;
+350        if open_to_load > 14 then open_to_load = 14;
+351        /*if open_to_load = 3 then open_to_load = 99999;*/
+352
+353        open_n_0 = max(0,open_to_load-0);
+354        open_n_1 = max(0,open_to_load-1);
+355        open_n_2 = max(0,open_to_load-2);
+356        open_n_3 = max(0,open_to_load-3);
+357        open_n_4 = max(0,open_to_load-4);
+358        open_n_5 = max(0,open_to_load-5);
+359        open_n_6 = max(0,open_to_load-6);
+360        open_n_7 = max(0,open_to_load-7);
+361        open_n_8 = max(0,open_to_load-8);
+362        open_n_9 = max(0,open_to_load-9);
+363        open_n_10 = max(0,open_to_load-10);
+364        open_n_11 = max(0,open_to_load-11);
+365        open_n_12 = max(0,open_to_load-12);
+366        open_n_13 = max(0,open_to_load-13);
+367        open_n_14 = max(0,open_to_load-14);
+368
+369
+370        /********************************************************************************************/
+371        *0*    Interest_rate - Numerical;
+372        /********************************************************************************************/
+373
+374        interest_rate_1 = interest_rate;
+375        if missing(interest_rate_1) then interest_rate_1 = -99999;
+376        if interest_rate_1 > 0 and interest_rate_1 < 1 then interest_rate_1 = 100*interest_rate_1;
+377        if interest_rate_1 > -1 then interest_rate_1 = ceil(interest_rate_1/5)*5;
+378        if interest_rate_1 in (0, 5, 15, 20) then interest_rate_1 = 20;
+379        if interest_rate_1 in (-99999, 25, 30, 35, 40, 45) then interest_rate_1 = 45;
+380
+381        /********************************************************************************************/
+382        *0*  	Interactions;
+383        /********************************************************************************************/
+384
+385        if port_desc = 'GE' and product = 'Credit Card' then GE_CC = 1;
+386        else GE_CC = 0;
+387
+388
+389        	proportion = payments_total/loaded_amount;
+390        	if missing(payments_total) then payments_total = 0;
+391        	if payments_total > 0 then payments = 1;
+392        	else payments = 0;
+393        	run;
+NOTE: Variable open_date is uninitialized.
+NOTE: Variable opening_date is uninitialized.
+NOTE: Variable date_opened is uninitialized.
+NOTE: Variable debtor_opened is uninitialized.
+NOTE: Variable date_in is uninitialized.
+NOTE: Variable start_date is uninitialized.
+NOTE: Variable customer_since is uninitialized.
+NOTE: Variable account_open_date is uninitialized.
+NOTE: Variable from_date is uninitialized.
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      150:23
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      5 at 267:84   5 at 267:88   40 at 389:29
+
+NOTE: There were 60 observations read from the data set WORK.HISTORICAL_ACCOUNTS.
+NOTE: The data set WORK.GENMOD_OUTPUT has 60 observations and 116 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+394
+395        proc print data=work.Genmod_Output(obs=10);
+396        	var gender_2 phone_count_2 debtor_age_1 last_pt4 gdp_2 post_code_rating_8 portfolio_1 port_desc_1 product_1 prod_desc_1 lp_amount_2 payments;
+397        run;
+
+NOTE: There were 10 observations read from the data set WORK.GENMOD_OUTPUT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

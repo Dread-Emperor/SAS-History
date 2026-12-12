@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-12T17:14:00.537531Z",
+  "_captured_run_id": "r_2bef90f8635f46259bae54d857c7fef9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 60 observations read from the data set WORK.HISTORICAL_ACCOUNTS.",
+    "NOTE: The data set WORK.GENMOD_OUTPUT has 60 observations and 116 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
